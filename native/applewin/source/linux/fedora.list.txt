@@ -1,0 +1,15 @@
+git
+cmake
+gcc-c++
+xxd
+libslirp-devel
+libpcap-devel
+ncurses-devel
+libevdev-devel
+qt5-qtbase-devel
+qt5-qtgamepad-devel
+qt5-qtmultimedia-devel
+SDL2-devel
+SDL2_image-devel
+libglvnd-devel
+rpm-build

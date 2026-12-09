@@ -1,0 +1,234 @@
+# DESCRIPTION: GitLab CI/CD for libRetro (NOT FOR GitLab-proper)
+
+##############################################################################
+################################# BOILERPLATE ################################
+##############################################################################
+
+# Core definitions
+.core-defs:
+  variables:
+    CORENAME: applewin
+    CORE_ARGS: "-DBUILD_LIBRETRO=ON -DENABLE_NETWORKING=OFF -G Ninja"
+    GIT_SUBMODULE_STRATEGY: recursive
+
+# Inclusion templates, required for the build to work
+include:
+  ################################## DESKTOPS ################################
+
+  # Windows
+  - project: "libretro-infrastructure/ci-templates"
+    file: "/windows-cmake-mingw.yml"
+
+  # Linux
+  - project: "libretro-infrastructure/ci-templates"
+    file: "/linux-cmake.yml"
+
+  # MacOS 64-bit
+  - project: "libretro-infrastructure/ci-templates"
+    file: "/osx-cmake-x86.yml"
+
+  # MacOS ARM 64-bit
+  - project: "libretro-infrastructure/ci-templates"
+    file: "/osx-cmake-arm64.yml"
+
+  ################################## CELLULAR ################################
+  # Android
+  - project: "libretro-infrastructure/ci-templates"
+    file: "/android-cmake.yml"
+
+  # iOS
+  - project: "libretro-infrastructure/ci-templates"
+    file: "/ios-cmake.yml"
+
+  # tvOS (AppleTV)
+  - project: "libretro-infrastructure/ci-templates"
+    file: "/tvos-cmake.yml"
+
+  #################################### MISC ##################################
+  # webOS (LGTV)
+  - project: "libretro-infrastructure/ci-templates"
+    file: "/webos-cmake.yml"
+
+# Stages for building
+stages:
+  - build-prepare
+  - build-shared
+  - build-static
+
+##############################################################################
+#################################### STAGES ##################################
+##############################################################################
+#
+################################### DESKTOPS #################################
+# Windows 64-bit
+libretro-build-windows-x64:
+  extends:
+    - .libretro-windows-cmake-x86_64
+    - .core-defs
+  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-mxe-win-cross-cores:gcc14
+  before_script:
+    - export NUMPROC=$(($(nproc)/5))
+    - apt-get update -qy
+    - apt-get -qy install vim
+
+# Windows 32-bit
+libretro-build-windows-i686:
+  extends:
+    - .libretro-windows-cmake-x86
+    - .core-defs
+  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-mxe-win-cross-cores:gcc14
+  before_script:
+    - export NUMPROC=$(($(nproc)/5))
+    - apt-get update -qy
+    - apt-get -qy install vim
+
+# Linux 64-bit
+libretro-build-linux-x64:
+  extends:
+    - .libretro-linux-cmake-x86_64
+    - .core-defs
+  image: $CI_SERVER_HOST:5050/libretro-infrastructure/libretro-build-amd64-ubuntu:backports
+  before_script:
+    - export NUMPROC=$(($(nproc)/5))
+    # Kitware's apt signing key, for the CMake repository this image builds
+    # against. Fetched over HTTPS rather than through gpg's own keyserver
+    # client: hkp://keyserver.ubuntu.com resolves to addresses the container
+    # cannot always reach - "gpg: keyserver receive failed: Cannot assign
+    # requested address", which took the x64 job down on 17/09 while the i686
+    # one, running the same line minutes later, got through. curl picks a
+    # reachable address and fails loudly if it cannot, and the key lands where
+    # apt reads keys from now that apt-key is deprecated.
+    - curl -fsSL 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x16FAAD7AF99A65E2'
+      | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/kitware-archive.gpg
+    - sudo apt-get update -qy
+    - sudo apt-get -qy install $(cat source/frontends/libretro/xenial/packages.txt)
+  variables:
+    EXTRA_PATH: source/frontends/libretro
+    CC: /usr/bin/gcc-14
+    CXX: /usr/bin/g++-14
+
+# Linux 32-bit
+libretro-build-linux-i686:
+  extends:
+    - .libretro-linux-cmake-x86
+    - .core-defs
+  before_script:
+    - export NUMPROC=$(($(nproc)/5))
+    # Kitware's apt signing key, for the CMake repository this image builds
+    # against. Fetched over HTTPS rather than through gpg's own keyserver
+    # client: hkp://keyserver.ubuntu.com resolves to addresses the container
+    # cannot always reach - "gpg: keyserver receive failed: Cannot assign
+    # requested address", which took the x64 job down on 17/09 while the i686
+    # one, running the same line minutes later, got through. curl picks a
+    # reachable address and fails loudly if it cannot, and the key lands where
+    # apt reads keys from now that apt-key is deprecated.
+    - curl -fsSL 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x16FAAD7AF99A65E2'
+      | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/kitware-archive.gpg
+    - sudo apt-get update -qy
+    - sudo apt-get -qy install $(cat source/frontends/libretro/xenial/packages.txt)
+  variables:
+    EXTRA_PATH: source/frontends/libretro
+
+# Linux 64-bit (ARM)
+libretro-build-linux-aarch64:
+  extends:
+    - .libretro-linux-cmake-aarch64
+    - .core-defs
+  variables:
+    EXTRA_PATH: source/frontends/libretro
+    CC: /usr/bin/gcc-14
+    CXX: /usr/bin/g++-14
+
+# MacOS 64-bit
+libretro-build-osx-x64:
+  extends:
+    - .libretro-osx-cmake-x86_64
+    - .core-defs
+  variables:
+    EXTRA_PATH: source/frontends/libretro
+    MACOSX_DEPLOYMENT_TARGET: "10.15"
+
+# MacOS ARM 64-bit
+libretro-build-osx-arm64:
+  extends:
+    - .libretro-osx-cmake-arm64
+    - .core-defs
+  variables:
+    EXTRA_PATH: source/frontends/libretro
+
+################################### CELLULAR #################################
+
+# Android ARMv7a
+android-armeabi-v7a:
+  extends:
+    - .libretro-android-cmake-armeabi-v7a
+    - .core-defs
+  before_script:
+    - export NUMPROC=$(($(nproc)/5))
+  variables:
+    CXXFLAGS: -Wno-deprecated-declarations -Wno-unknown-attributes
+    API_LEVEL: 24
+    EXTRA_PATH: source/frontends/libretro
+
+# Android ARMv8a
+android-arm64-v8a:
+  extends:
+    - .libretro-android-cmake-arm64-v8a
+    - .core-defs
+  before_script:
+    - export NUMPROC=$(($(nproc)/5))
+  variables:
+    CXXFLAGS: -Wno-deprecated-declarations -Wno-unknown-attributes
+    API_LEVEL: 24
+    EXTRA_PATH: source/frontends/libretro
+# The Android runners are based on Debian, not Ubuntu
+
+# Android 64-bit x86
+android-x86_64:
+  extends:
+    - .libretro-android-cmake-x86_64
+    - .core-defs
+  before_script:
+    - export NUMPROC=$(($(nproc)/5))
+  variables:
+    CXXFLAGS: -Wno-deprecated-declarations -Wno-unknown-attributes
+    API_LEVEL: 24
+    EXTRA_PATH: source/frontends/libretro
+
+# Android 32-bit x86
+android-x86:
+  extends:
+    - .libretro-android-cmake-x86
+    - .core-defs
+  before_script:
+    - export NUMPROC=$(($(nproc)/5))
+  variables:
+    CXXFLAGS: -Wno-deprecated-declarations -Wno-unknown-attributes
+    API_LEVEL: 24
+    EXTRA_PATH: source/frontends/libretro
+
+# iOS
+libretro-build-ios-arm64:
+  extends:
+    - .libretro-ios-cmake-arm64
+    - .core-defs
+  variables:
+    IOS_MINVER: "13.0"
+    EXTRA_PATH: source/frontends/libretro
+
+# tvOS
+libretro-build-tvos-arm64:
+  extends:
+    - .libretro-tvos-cmake-arm64
+    - .core-defs
+  variables:
+    MINVER: "13.0"
+    EXTRA_PATH: source/frontends/libretro
+
+# webOS
+libretro-build-webos-armv7a:
+  extends:
+    - .libretro-webos-armv7a-cmake
+    - .core-defs
+  variables:
+    EXTRA_PATH: source/frontends/libretro

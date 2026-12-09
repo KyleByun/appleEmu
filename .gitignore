@@ -1,0 +1,25 @@
+# Godot
+.godot/
+
+# Build output
+build/
+native/applewin/build-godot/
+
+# Runtime settings (generated next to the executable)
+config.json
+
+# Prebuilt godot-cpp static libraries (~83 MB, rebuild with scons)
+native/thirdparty/godot-cpp/bin/*.a
+
+# Commercial disk images: supply your own (see README)
+dsk/*.dsk
+dsk/*.do
+dsk/*.po
+dsk/*.nib
+dsk/*.woz
+dsk/*.zip
+
+# OS / editor noise
+.DS_Store
+*.bak
+codegen.md

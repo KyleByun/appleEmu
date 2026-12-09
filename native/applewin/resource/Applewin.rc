@@ -1,0 +1,651 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+#include "version.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "winres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United States) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""winres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+FULLSCR_BUTTON          BITMAP                  "FULLSCR.BMP"
+RUN_BUTTON              BITMAP                  "RUN.BMP"
+RUNP_BUTTON             BITMAP                  "RUNP.BMP"
+RUN3000E_BUTTON         BITMAP                  "RUN3000E.BMP"
+RUNBASE64A_BUTTON       BITMAP                  "RUNBASE64A.BMP"
+DEBUG_BUTTON            BITMAP                  "DEBUG.BMP"
+DRIVE1_BUTTON           BITMAP                  "DRIVE1.BMP"
+DRIVE2_BUTTON           BITMAP                  "DRIVE2.BMP"
+SETUP_BUTTON            BITMAP                  "SETUP.BMP"
+DISKOFF_BITMAP          BITMAP                  "DISKOFF.BMP"
+DISKREAD_BITMAP         BITMAP                  "DISKREAD.BMP"
+DISKWRITE_BITMAP        BITMAP                  "DISKWRIT.BMP"
+DISKPROT_BITMAP         BITMAP                  "DISKPROT.BMP"
+LED_CAPSOFF_BITMAP      BITMAP                  "LED_CAPS_OFF.BMP"
+LED_CAPSON_BITMAP       BITMAP                  "LED_CAPS_ON.BMP"
+LED_CAPSOFF_P8_BITMAP   BITMAP                  "LED_CAPS_OFF_P8.BMP"
+LED_CAPSON_P8_BITMAP    BITMAP                  "LED_CAPS_ON_P8.BMP"
+LED_LATOFF_BITMAP       BITMAP                  "LED_CAPS_OFF_LAT.BMP"
+LED_LATON_BITMAP        BITMAP                  "LED_CAPS_ON_LAT.BMP"
+IDB_CHARSET82           BITMAP                  "CHARSET82.bmp"
+IDB_CHARSET8M           BITMAP                  "CHARSET8M.bmp"
+IDB_CHARSET8C           BITMAP                  "CHARSET8C.bmp"
+HELP_BUTTON             BITMAP                  "HELP.BMP"
+DRIVESWAP_BUTTON        BITMAP                  "DRIVESWAP.BMP"
+IDB_APPLEWIN            BITMAP                  "ApplewinLogo.bmp"
+IDB_DEBUG_FONT_7_by_8   BITMAP                  "Debug_Font.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_PROPPAGE_CONFIG DIALOGEX 0, 0, 210, 240
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_VISIBLE | WS_DISABLED | WS_CAPTION | WS_SYSMENU
+CAPTION "Configuration"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    LTEXT           "&Model:",IDC_STATIC,5,7,40,8
+    COMBOBOX        IDC_COMPUTER,45,5,91,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Confirm reboot",IDC_CHECK_CONFIRM_REBOOT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,142,8,62,10
+    LTEXT           "Master &Volume",IDC_MASTER_VOLUME_T,5,22,60,10
+    CONTROL         "Generic1",IDC_SLIDER_MASTER_VOLUME,"msctls_trackbar32",TBS_AUTOTICKS | WS_TABSTOP,70,22,80,15
+
+    GROUPBOX        "Video",IDC_STATIC,5,42,200,74
+    LTEXT           "Mo&de:",IDC_STATIC,12,53,33,8
+    COMBOBOX        IDC_VIDEOTYPE,33,50,103,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Monochrome &Color...",IDC_MONOCOLOR,12,66,80,14
+    CONTROL         "50% Scan lines",IDC_CHECK_HALF_SCAN_LINES,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,142,53,62,10
+    CONTROL         "Vertical blend",IDC_CHECK_VERTICAL_BLEND,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,142,68,62,10
+    CONTROL         "50Hz video",IDC_CHECK_50HZ_VIDEO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,142,84,51,10
+    CONTROL         "Full-Screen: Show drive/keyboard status",IDC_CHECK_FS_SHOW_SUBUNIT_STATUS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,12,100,140,10
+
+    GROUPBOX        "Emulation Speed Control",IDC_STATIC,5,119,200,96
+    CONTROL         "&Enhanced floppy disk access speed (all drives)",IDC_ENHANCE_DISK_ENABLE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,12,132,160,10
+    CONTROL         "&Scroll Lock acts as toggle for full-speed CPU",IDC_SCROLLLOCK_TOGGLE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,12,146,166,10
+    CONTROL         "Use &Authentic Machine Speed",IDC_AUTHENTIC_SPEED,"Button",BS_AUTORADIOBUTTON,12,160,115,10
+    CONTROL         "Select C&ustom Speed (in MHz)",IDC_CUSTOM_SPEED,"Button",BS_AUTORADIOBUTTON,12,172,115,10
+    CONTROL         "Generic2",IDC_SLIDER_CPU_SPEED,"msctls_trackbar32",TBS_AUTOTICKS | WS_TABSTOP,25,183,160,15
+    CTEXT           "0.5",IDC_0_5_MHz,23,199,20,10
+    CTEXT           "1.0",IDC_1_0_MHz,59,199,20,10
+    CTEXT           "2.0",IDC_2_0_MHz,96,199,20,10
+    RTEXT           "Fastest",IDC_MAX_MHz,150,199,29,10
+    PUSHBUTTON      "Reset all to Default",IDC_CONFIG_ALL_DEFAULT,5,220,70,13
+END
+
+IDD_PROPPAGE_INPUT DIALOGEX 0, 0, 210, 240
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_VISIBLE | WS_DISABLED | WS_CAPTION | WS_SYSMENU
+CAPTION "Input"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "Joystick Control",IDC_STATIC,5,7,200,115
+    LTEXT           "Joystick &1:",IDC_STATIC,12,20,40,8
+    COMBOBOX        IDC_JOYSTICK0,52,18,110,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Joystick &2:",IDC_STATIC,12,35,40,8
+    COMBOBOX        IDC_JOYSTICK1,52,33,110,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&X-trim:",IDC_STATIC,13,56,28,8
+    CTEXT           "0",IDC_STATIC,36,50,24,20,SS_CENTERIMAGE
+    CONTROL         "Spin1",IDC_SPIN_XTRIM,"msctls_updown32",UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY,59,53,10,14
+    LTEXT           "&Y-trim:",IDC_STATIC,115,56,28,8
+    CTEXT           "0",IDC_STATIC,137,49,24,20,SS_CENTERIMAGE
+    CONTROL         "Spin1",IDC_SPIN_YTRIM,"msctls_updown32",UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY,161,53,10,14
+    CONTROL         "Allow cursor keys to be read from keyboard",IDC_CURSORCONTROL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,75,150,10
+    CONTROL         "Swap 0/1",IDC_SWAPBUTTONS0AND1,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,162,75,41,10
+    CONTROL         "Auto-fire (all 3 buttons)",IDC_AUTOFIRE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,90,89,10
+    CONTROL         "Keyboard auto-centering",IDC_CENTERINGCONTROL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,102,90,96,10
+    CONTROL         "SHIFT key mod",IDC_SHIFTKEYMOD,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,105,89,10
+
+    GROUPBOX        "Keyboard Control",IDC_STATIC,5,127,200,73
+    CONTROL         "Hook system keys (ALT+ESC, ALT+SPACE)",IDC_HOOK_SYSTEM_KEYS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,140,150,10
+    CONTROL         "Hook ALT+TAB",IDC_HOOK_ALT_TAB,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,20,155,89,10
+    CONTROL         "Hook ALTGR CONTROL",IDC_HOOK_ALTGR_CONTROL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,20,170,89,10
+    CONTROL         "Hook ALT+ENTER for emulation (not toggle full screen)",IDC_HOOK_ALT_ENTER,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,185,190,10
+
+    PUSHBUTTON      "Paste &From Clipboard",IDC_PASTE_FROM_CLIPBOARD,8,205,81,14
+    LTEXT           "(Shift+Insert during emulation)",IDC_STATIC,93,205,111,8
+END
+
+IDD_PROPPAGE_SLOTS DIALOGEX 0, 0, 210, 240
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_VISIBLE | WS_DISABLED | WS_CAPTION | WS_SYSMENU
+CAPTION "Slots"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "Slots",IDC_STATIC,6,11,197,192
+    LTEXT           "Slot &0:",IDC_STATIC,16,29,84,10
+    COMBOBOX        IDC_SLOT0,47,27,110,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SLOT0_OPTION,160,27,20,13
+    LTEXT           "Slot &1:",IDC_STATIC,16,46,84,10
+    COMBOBOX        IDC_SLOT1,47,44,110,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SLOT1_OPTION,160,44,20,13
+    LTEXT           "Slot &2:",IDC_STATIC,16,63,84,10
+    COMBOBOX        IDC_SLOT2,47,61,110,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SLOT2_OPTION,160,61,20,13
+    LTEXT           "Slot &3:",IDC_STATIC,16,80,84,10
+    COMBOBOX        IDC_SLOT3,47,78,110,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SLOT3_OPTION,160,78,20,13
+    LTEXT           "Slot &4:",IDC_STATIC,16,97,84,10
+    COMBOBOX        IDC_SLOT4,47,95,110,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SLOT4_OPTION,160,95,20,13
+    LTEXT           "Slot &5:",IDC_STATIC,16,114,84,10
+    COMBOBOX        IDC_SLOT5,47,112,110,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SLOT5_OPTION,160,112,20,13
+    LTEXT           "Slot &6:",IDC_STATIC,16,131,84,10
+    COMBOBOX        IDC_SLOT6,47,129,110,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SLOT6_OPTION,160,129,20,13
+    LTEXT           "Slot &7:",IDC_STATIC,16,148,84,10
+    COMBOBOX        IDC_SLOT7,47,146,110,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SLOT7_OPTION,160,146,20,13
+    LTEXT           "Slot &Aux:",IDC_STATIC,16,165,84,10
+    COMBOBOX        IDC_SLOTAUX,47,163,110,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SLOTAUX_OPTION,160,163,20,13
+    PUSHBUTTON      "Reset to Default",IDC_SLOT_DEFAULT_CARDS,14,183,70,13
+END
+
+IDD_PROPPAGE_ADVANCED DIALOGEX 0, 0, 210, 240
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD | WS_VISIBLE | WS_DISABLED | WS_CAPTION | WS_SYSMENU
+CAPTION "Advanced"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "Save State",IDC_STATIC,5,7,200,90
+    LTEXT           "&Filename:",IDC_STATIC,12,19,74,8
+    EDITTEXT        IDC_SAVESTATE_FILENAME,12,30,133,12,ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "&Browse...",IDC_SAVESTATE_BROWSE,149,28,50,14
+    CONTROL         "Save state on e&xit",IDC_SAVESTATE_ON_EXIT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,13,47,74,10
+    PUSHBUTTON      "Sa&ve State",IDC_SAVESTATE,13,59,85,15
+    LTEXT           "(F11 during emulation)",IDC_STATIC,107,62,90,8
+    PUSHBUTTON      "&Load State",IDC_LOADSTATE,13,76,85,15
+    LTEXT           "(F12 during emulation)",IDC_STATIC,107,79,90,8
+    PUSHBUTTON      "CiderPress path...",IDC_CIDERPRESS_BROWSE,5,102,70,14
+    EDITTEXT        IDC_CIDERPRESS_FILENAME,80,103,128,12,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "&Clone:",IDC_STATIC,5,127,40,8
+    COMBOBOX        IDC_CLONETYPE,35,125,100,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "The Free&ze's non-autostart F8 rom (Apple ][ or ][+ only)",IDC_THE_FREEZES_F8_ROM_FW,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,5,141,194,10
+    LTEXT           "&Game I/O Connector:",IDC_STATIC,5,160,82,8
+    COMBOBOX        IDC_COMBO_GAME_IO_CONNECTOR,80,158,128,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "No-Slot clock",IDC_NO_SLOT_CLOCK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,5,177,194,10
+    PUSHBUTTON      "&Benchmark Emulator",IDC_BENCHMARK,5,194,85,15
+END
+
+IDD_TFE_SETTINGS_DIALOG DIALOGEX 0, 0, 271, 155
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Ethernet Settings"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    LTEXT           "Interface",IDC_TFE_SETTINGS_INTERFACE_T,9,14,30,8
+    COMBOBOX        IDC_TFE_SETTINGS_INTERFACE,45,11,210,80,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "",IDC_TFE_SETTINGS_INTERFACE_NAME,9,30,250,8
+    LTEXT           "",IDC_TFE_SETTINGS_INTERFACE_DESC,9,44,250,8
+    CONTROL         "Virtual DNS",IDC_CHECK_TFE_VIRTUAL_DNS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,9,60,50,8
+    GROUPBOX        "Npcap",IDC_STATIC,5,75,260,55
+    LTEXT           "",IDC_TFE_NPCAP_INFO,12,86,240,36
+    DEFPUSHBUTTON   "OK",IDOK,20,135,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,74,135,50,14
+END
+
+IDD_FLOPPY_DISK_DRIVES DIALOGEX 0, 0, 211, 125
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Disk II interface"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "Floppy Disk Drives",IDC_STATIC,5,5,200,97
+    PUSHBUTTON      "Swap",IDC_SLOT_OPT_DISK_SWAP,156,18,40,14
+    LTEXT           "Floppy 1:",IDC_STATIC,11,35,34,8
+    LTEXT           "Floppy 2:",IDC_STATIC,11,52,34,8
+    COMBOBOX        IDC_SLOT_OPT_COMBO_DISK1,46,34,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SLOT_OPT_COMBO_DISK2,46,51,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Show status for slots 5 && 6",IDC_DISKII_STATUS_ENABLE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,70,100,10
+    CONTROL         "13-sector Firmware",IDC_DISKII_13_SECTOR_FW_ENABLE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,86,100,10
+    DEFPUSHBUTTON   "OK",IDOK,4,108,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,58,108,48,14
+END
+
+IDD_HARD_DISK_DRIVES DIALOGEX 0, 0, 211, 216
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Hard Disk Controller"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "Hard Disk Drives",IDC_STATIC,5,5,200,168
+    PUSHBUTTON      "Swap 1 and 2",IDC_SLOT_OPT_HDD_SWAP,136,18,60,14
+    LTEXT           "HDD 1:",IDC_STATIC,11,35,34,8
+    LTEXT           "HDD 2:",IDC_STATIC,11,52,34,8
+    LTEXT           "HDD 3:",IDC_STATIC,11,69,34,8
+    LTEXT           "HDD 4:",IDC_STATIC,11,86,34,8
+    LTEXT           "HDD 5:",IDC_STATIC,11,103,34,8
+    LTEXT           "HDD 6:",IDC_STATIC,11,120,34,8
+    LTEXT           "HDD 7:",IDC_STATIC,11,137,34,8
+    LTEXT           "HDD 8:",IDC_STATIC,11,154,34,8
+    COMBOBOX        IDC_SLOT_OPT_COMBO_HDD1,46,34,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SLOT_OPT_COMBO_HDD2,46,51,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SLOT_OPT_COMBO_HDD3,46,68,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SLOT_OPT_COMBO_HDD4,46,85,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SLOT_OPT_COMBO_HDD5,46,102,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SLOT_OPT_COMBO_HDD6,46,119,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SLOT_OPT_COMBO_HDD7,46,136,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SLOT_OPT_COMBO_HDD8,46,153,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Firmware type:",IDC_STATIC,11,179,85,8
+    COMBOBOX        IDC_SLOT_OPT_COMBO_HDC_FW,80,178,116,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK",IDOK,6,198,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,58,198,48,14
+END
+
+IDD_SSC DIALOGEX 0, 0, 211, 91
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Super Serial Card"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "SSC",IDC_STATIC,5,5,200,64
+    LTEXT           "Serial Port:",IDC_STATIC,11,35,34,8
+    COMBOBOX        IDC_SERIALPORT,46,34,150,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK",IDOK,4,72,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,58,72,48,14
+END
+
+IDD_MOUSECARD DIALOGEX 0, 0, 211, 91
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Mouse Card"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "UI",IDC_STATIC,5,5,200,64
+    CONTROL         "Show &crosshairs in window's frame",IDC_MOUSE_CROSSHAIR,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,22,159,10
+    CONTROL         "&Restrict mouse to Apple window",IDC_MOUSE_RESTRICT_TO_WINDOW,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,33,121,10
+    DEFPUSHBUTTON   "OK",IDOK,4,72,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,58,72,48,14
+END
+
+IDD_PRINTER DIALOGEX 0, 0, 211, 135
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Printer Card"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    LTEXT           "&Printer dump filename:",IDC_STATIC,11,5,74,8
+    EDITTEXT        IDC_PRINTER_DUMP_FILENAME,11,15,138,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "B&rowse...",IDC_PRINTER_DUMP_FILENAME_BROWSE,154,14,50,14
+    GROUPBOX        "Advanced",IDC_STATIC,5,33,200,80
+    CONTROL         "&Dump to printer (use with caution)",IDC_DUMPTOPRINTER,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,44,180,10
+    CONTROL         "&Encoding conversion for clones",IDC_PRINTER_CONVERT_ENCODING,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,55,180,10
+    CONTROL         "Filter &unprintable characters",IDC_PRINTER_FILTER_UNPRINTABLE,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,66,180,10
+    CONTROL         "&Append to print file",IDC_PRINTER_APPEND,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,77,120,10
+    LTEXT           "&Terminate printing after idle (in seconds):",IDC_STATIC,11,91,133,8
+    CTEXT           "10",IDC_STATIC,140,85,24,20,SS_CENTERIMAGE
+    CONTROL         "Spin1",IDC_SPIN_PRINTER_IDLE,"msctls_updown32",UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY,172,89,11,14
+    DEFPUSHBUTTON   "OK",IDOK,4,117,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,58,117,48,14
+END
+
+IDD_RAMWORKS3 DIALOGEX 0, 0, 211, 91
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "RamWorks III"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "RAM Size \x28MB\x29",IDC_STATIC,5,5,200,64
+    CONTROL         "Generic2",IDC_SLIDER_RW3_SIZE,"msctls_trackbar32",WS_TABSTOP,14,25,180,15
+    CTEXT           "1",IDC_RW3_1MB,17,45,10,10
+    CTEXT           "2",IDC_RW3_2MB,28,45,10,10
+    CTEXT           "4",IDC_RW3_4MB,49,45,10,10
+    CTEXT           "8",IDC_RW3_8MB,88,45,20,10
+    CTEXT           "16MB",IDC_RW3_16MB,173,45,20,10
+    DEFPUSHBUTTON   "OK",IDOK,4,72,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,58,72,48,14
+END
+
+IDD_SATURN DIALOGEX 0, 0, 211, 91
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Saturn"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "RAM Size \x28KB\x29",IDC_STATIC,5,5,200,64
+    CONTROL         "Generic2",IDC_SLIDER_SATURN_SIZE,"msctls_trackbar32",WS_TABSTOP,14,25,180,15
+    CTEXT           "16",IDC_SATURN_16KB,17,45,10,10
+    CTEXT           "32",IDC_SATURN_32KB,40,45,10,10
+    CTEXT           "64",IDC_SATURN_64KB,87,45,10,10
+    CTEXT           "128KB",IDC_SATURN_128KB,173,45,20,10
+    DEFPUSHBUTTON   "OK",IDOK,4,72,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,58,72,48,14
+END
+
+IDD_MOCKINGBOARD DIALOGEX 0, 0, 211, 91
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Mockingboard"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    GROUPBOX        "Speech",IDC_STATIC,5,5,200,60
+    LTEXT           "SSI263  $Cs40 \x28main\x29:",IDC_STATIC,11,18,85,8
+    LTEXT           "SSI263  $Cs20 \x28unused\x29:",IDC_STATIC,11,35,85,8
+    COMBOBOX        IDC_SLOT_OPT_COMBO_MB_SSI263_SOCKET1,95,17,90,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_SLOT_OPT_COMBO_MB_SSI263_SOCKET0,95,34,90,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "SC-01",IDC_SLOT_OPT_SC01_ENABLE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,11,50,100,10
+    DEFPUSHBUTTON   "OK",IDOK,4,70,48,14
+    PUSHBUTTON      "Cancel",IDCANCEL,58,70,48,14
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+APPLEWIN_ICON           ICON                    "APPLEWIN.ICO"
+DISK_ICON               ICON                    "DISK.ICO"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION APPLEWIN_VERSION
+ PRODUCTVERSION APPLEWIN_VERSION
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "04090000"
+        BEGIN
+            VALUE "Comments", "https://github.com/AppleWin"
+            VALUE "CompanyName", "AppleWin"
+            VALUE "FileDescription", "Apple //e Emulator for Windows"
+            VALUE "FileVersion", APPLEWIN_VERSION_STR
+            VALUE "InternalName", "APPLEWIN"
+            VALUE "LegalCopyright", " 1994-2026 Michael O'Brien, Oliver Schmidt, Tom Charlesworth, Michael Pohoreski, Nick Westgate, Linards Ticmanis"
+            VALUE "OriginalFilename", "APPLEWIN.EXE"
+            VALUE "ProductName", "Apple //e Emulator"
+            VALUE "ProductVersion", APPLEWIN_VERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 0
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDR_ACCELERATOR1 ACCELERATORS
+BEGIN
+    "/",            IDM_ABOUT,              ASCII,  ALT, NOINVERT
+    "?",            IDM_ABOUT,              ASCII,  ALT, NOINVERT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// FIRMWARE
+//
+
+IDR_DISK2_13SECTOR_FW   FIRMWARE                "DISK2-13sector.rom"
+IDR_DISK2_16SECTOR_FW   FIRMWARE                "DISK2.rom"
+IDR_SSC_FW              FIRMWARE                "SSC.rom"
+IDR_HDDRVR_FW           FIRMWARE                "Hddrvr.bin"
+IDR_HDDRVR_V2_FW        FIRMWARE                "Hddrvr-v2.bin"
+IDR_HDC_SMARTPORT_FW    FIRMWARE                "HDC-SmartPort.bin"
+IDR_PRINTDRVR_FW        FIRMWARE                "Parallel.rom"
+IDR_MOCKINGBOARD_D_FW   FIRMWARE                "Mockingboard-D.rom"
+IDR_MOUSEINTERFACE_FW   FIRMWARE                "MouseInterface.rom"
+IDR_THUNDERCLOCKPLUS_FW FIRMWARE                "ThunderClockPlus.rom"
+IDR_TKCLOCK_FW          FIRMWARE                "TKClock.rom"
+/// <summary>
+/// When a user uses the right-click disk pop-up menu to format a new disk image
+/// We write our own custom boot sector so the user doesn't crash to the monitor when booting it.
+/// Technically not firmware but since it never changes we put this resource here.
+/// </summary>
+IDR_BOOT_SECTOR         FIRMWARE                "..\\firmware\\BootSector\\bootsector.bin"
+IDR_OS_DOS33            FIRMWARE                "..\\firmware\\OS\\dos33c.bin"
+IDR_OS_PRODOS243        FIRMWARE                "..\\firmware\\OS\\prodos243.bin"
+IDR_BOOT_SECTOR_PRODOS243 FIRMWARE              "..\\firmware\\OS\\bootsector_prodos243.bin"
+IDR_FILE_BASIC17        FIRMWARE                "..\\firmware\\OS\\basic17.system.bin"
+IDR_FILE_BITSY_BOOT     FIRMWARE                "..\\firmware\\OS\\bitsy.boot.bin"
+IDR_FILE_BITSY_BYE      FIRMWARE                "..\\firmware\\OS\\quit.system.bin"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// ROM
+//
+
+IDR_APPLE2_ROM          ROM                     "Apple2.rom"
+IDR_APPLE2_PLUS_ROM     ROM                     "Apple2_Plus.rom"
+IDR_APPLE2_JPLUS_ROM    ROM                     "Apple2_JPlus.rom"
+IDR_APPLE2E_ROM         ROM                     "Apple2e.rom"
+IDR_APPLE2E_ENHANCED_ROM ROM                    "Apple2e_Enhanced.rom"
+IDR_PRAVETS_82_ROM      ROM                     "PRAVETS82.ROM"
+IDR_PRAVETS_8M_ROM      ROM                     "PRAVETS8M.ROM"
+IDR_PRAVETS_8C_ROM      ROM                     "PRAVETS8C.ROM"
+IDR_TK3000_2E_ROM       ROM                     "TK3000e.rom"
+IDR_BASE_64A_ROM        ROM                     "Base64A.rom"
+IDR_FREEZES_F8_ROM      ROM                     "Freezes_Non-Autostart_F8_Rom.rom"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// VIDEO ROM
+//
+
+IDR_APPLE2_VIDEO_ROM          ROM               "Apple2_Video.rom"
+IDR_APPLE2_JPLUS_VIDEO_ROM    ROM               "Apple2_JPlus_Video.rom"
+IDR_APPLE2E_ENHANCED_VIDEO_ROM ROM              "Apple2e_Enhanced_Video.rom"
+IDR_BASE64A_VIDEO_ROM         ROM               "Base64A_German_Video.rom"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "E&xit",                       IDM_EXIT
+    END
+    POPUP "Help"
+    BEGIN
+        MENUITEM "&Help",                       IDM_HELP
+        MENUITEM "&About",                      IDM_ABOUT
+    END
+END
+
+// The Resource Compiler doesn't like  strings with parenthesis in them so markup
+// literal ", (, and ) with hex literals.
+// Also See: https://www.ryanliptak.com/blog/every-rc-exe-bug-quirk-probably/
+IDR_MENU_DISK_POPUP MENU
+BEGIN
+    POPUP "Disk Menu"
+    BEGIN
+        MENUITEM "&Eject",                                                                      ID_DISKMENU_EJECT
+        MENUITEM "Read / &Write",                                                               ID_DISKMENU_WRITEPROTECTION_OFF
+        MENUITEM "&Read only",                                                                  ID_DISKMENU_WRITEPROTECTION_ON
+        MENUITEM "Send to &CiderPress",                                                         ID_DISKMENU_SENDTO_CIDERPRESS
+        MENUITEM SEPARATOR
+        MENUITEM "New &ProDOS 5.25\x22 \x28140 KB\x29 disk image... \x28Standard 35 Track\x29", ID_DISKMENU_NEW_PRODOS_140K_DISK
+        MENUITEM "New ProDOS 5.25\x22 \x28160 KB\x29 disk image... \x28Extended 40 Track\x29",  ID_DISKMENU_NEW_PRODOS_160K_DISK
+        MENUITEM "New ProDOS 3.5\x22 \x28800 KB\x29 disk image...",                             ID_DISKMENU_NEW_PRODOS_800K_DISK
+        MENUITEM "New ProDOS hard \x2832 MB\x29 disk image...",                                 ID_DISKMENU_NEW_PRODOS_32MB_DISK
+        MENUITEM "On format copy PRODOS",                                                       ID_DISKMENU_NEW_DISK_COPY_PRODOS
+        MENUITEM "On format copy Bitsy Boot",                                                   ID_DISKMENU_NEW_DISK_COPY_BITSY_BOOT
+        MENUITEM "On format copy Bitsy Bye",                                                    ID_DISKMENU_NEW_DISK_COPY_BITSY_BYE
+        MENUITEM "On format copy BASIC.SYSTEM",                                                 ID_DISKMENU_NEW_DISK_COPY_BASIC
+        MENUITEM SEPARATOR
+        MENUITEM "New &DOS 3.3 5.25\x22 \x28140 KB\x29 disk image... \x28Standard 35 Track\x29",ID_DISKMENU_NEW_DOS33_140K_DISK
+        MENUITEM "New DOS 3.3 5.25\x22 \x28160 KB\x29 disk image... \x28Extended 40 Track\x29", ID_DISKMENU_NEW_DOS33_160K_DISK
+        MENUITEM "-",                                                                           ID_DISKMENU_ADVANCED_SEPARATOR
+        MENUITEM "Select boot sector file...",                                                  ID_DISKMENU_SELECT_BOOT_SECTOR
+        MENUITEM "New blank 5.25\x22 \x28140 KB\x29 disk image... \x28Standard 35 Track\x29",   ID_DISKMENU_NEW_BLANK_140K_DISK
+        MENUITEM "New blank 5.25\x22 \x28160 KB\x29 disk image... \x28Extended 40 Track\x29",   ID_DISKMENU_NEW_BLANK_160K_DISK
+        MENUITEM "New blank 3.5\x22 \x28800 KB\x29 disk image...",                              ID_DISKMENU_NEW_BLANK_800K_DISK
+        MENUITEM "New blank hard \x2832 MB\x29 disk image...",                                  ID_DISKMENU_NEW_BLANK_32MB_DISK
+        MENUITEM "Format ProDOS disk image...",                                                 ID_DISKMENU_FORMAT_PRODOS_DISK
+        MENUITEM "Format DOS 3.3 disk image...",                                                ID_DISKMENU_FORMAT_DOS33_DISK
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO
+BEGIN
+    IDD_PROPPAGE_CONFIG, DIALOG
+    BEGIN
+    END
+
+    IDD_PROPPAGE_INPUT, DIALOG
+    BEGIN
+    END
+
+    IDD_PROPPAGE_SLOTS, DIALOG
+    BEGIN
+    END
+
+    IDD_TFE_SETTINGS_DIALOG, DIALOG
+    BEGIN
+    END
+
+    IDD_PROPPAGE_ADVANCED, DIALOG
+    BEGIN
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_TFE_CAPTION         "Ethernet Settings"
+    IDS_TFE_ETHERNET        "Ethernet"
+    IDS_TFE_INTERFACE       "Interface"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_OK                  "OK"
+    IDS_CANCEL              "Cancel"
+END
+
+#endif    // English (United States) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (United Kingdom) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENG)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_UK
+#pragma code_page(1252)
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUT DIALOGEX 0, 0, 240, 183
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION
+CAPTION "About AppleWin"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    ICON            "",IDC_APPLEWIN_ICON,15,10,21,20
+    LTEXT           "Static",IDC_APPLEWIN_VERSION,46,17,81,8
+    GROUPBOX        "GNU General Public License",IDC_GPL_BORDER,7,37,226,111,BS_CENTER | WS_TABSTOP
+    EDITTEXT        IDC_GPL_TEXT,11,57,213,88,ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | NOT WS_BORDER | WS_VSCROLL
+    DEFPUSHBUTTON   "I accept",IDOK,63,159,48,14
+    PUSHBUTTON      "I decline",IDCANCEL,123,159,67,14
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO
+BEGIN
+    IDD_ABOUT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 233
+        TOPMARGIN, 6
+        BOTTOMMARGIN, 176
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (United Kingdom) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

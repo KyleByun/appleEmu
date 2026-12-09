@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/ApplewinLogo.bmp</file>
+        <file>resources/APPLEWIN.ICO</file>
+    </qresource>
+</RCC>

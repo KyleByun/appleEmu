@@ -1,0 +1,22 @@
+IBM 5.25" floppy drive sounds
+=============================
+
+Recordings of a Panasonic JU-475-5 5.25" drive by Andres del Campo,
+RetroDriveSounds: https://github.com/andresdelcampo/RetroDriveSounds
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+See LICENSE-CC-BY-4.0.txt in this directory.
+
+Files and changes made for this project:
+  seek.wav    trimmed from no_disk_access.wav (0.138-0.248 s)
+  spin.wav    loop extracted from directory_1.wav (5.15-6.30 s),
+              50 ms crossfade at the loop point
+  grind.wav   trimmed from 486_ami_bios_post_test_no_disk_1.wav (0.28-0.95 s)
+  insert.wav  trimmed from disk_insert.wav (0.83-1.23 s)
+  eject.wav   trimmed from disk_extract.wav (0.55-0.95 s)
+
+All files were resampled from 48 kHz to 44.1 kHz and level-normalised.
+The recordings remain under CC BY 4.0; the GPLv2 license of the emulator
+code does not replace it. Attribution to Andres del Campo and a link to the
+CC BY 4.0 license must be kept when redistributing these audio files.
