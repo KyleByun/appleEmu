@@ -23,3 +23,6 @@ dsk/*.zip
 .DS_Store
 *.bak
 codegen.md
+
+# Local reference material / personal scratch
+screenshot/
